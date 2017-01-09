@@ -13,7 +13,7 @@ This page lists the steps to publish a new Conduit release.
 * Add release notes (or shortened variant) to the release
  * Recall Sphinx and Github use different markup, make sure to preview the release notes
 * Tag master as `vX.Y.Z` (ex: `v0.2.1`) 
- * Don't forget the **`v`** prefix - it's used in the conduit spack package.
+ * Don't forget the **`v`** prefix - the conduit spack package uses it in the fetch url
 
 
 ### Update the Conduit Spack Package
