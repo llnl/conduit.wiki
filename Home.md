@@ -1,4 +1,4 @@
-User Documentation: 
+Conduit Documentation: 
 * http://software.llnl.gov/conduit
 
 Developer Notes:
