@@ -3,7 +3,7 @@ This page lists the steps to publish a new Conduit release.
 ### Update Docs
 * Create release notes entry for: http://software.llnl.gov/conduit/releases.html
 * Build and update the docs on the [gh-pages](https://github.com/LLNL/conduit/tree/gh-pages) branch.
-  * Include a copy of all docs for this release in a `vX.Y.Z` sub-dir (ex: `v0.2.1` will appear at http://software.llnl.gov/conduit/v0.2.1/)
+  * Include a copy of all docs for the release in a `vX.Y.Z` sub-dir (ex: `v0.2.1` will appear at http://software.llnl.gov/conduit/v0.2.1/)
 
 ### Close the Release Milestone on Github
 * Make sure there are no outstanding issues and explicitly close the [milestone](https://github.com/LLNL/conduit/milestones)
