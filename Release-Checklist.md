@@ -11,6 +11,9 @@ This page lists the steps to publish a new Conduit release.
  * Recall Sphinx and Github use different markup, make sure to preview the release notes
 * Tag master as vX.Y.Z (ex: v0.2.1)
 
+### Close the release Milestone
+* Make sure there are no outstanding issues and explicitly close the milestone
+
 ### Create a news item for software.llnl.gov
 * Create a new post for https://github.com/LLNL/llnl.github.io/tree/master/_posts
  * Again, Sphinx and Github use different markup, see other posts for examples of the proper style
