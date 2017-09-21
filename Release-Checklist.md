@@ -2,6 +2,7 @@ This page lists the steps to publish a new Conduit release.
 
 ### Update Docs
 * Create release notes entry for: http://software.llnl.gov/conduit/releases.html
+* Make sure to also change the version number in the Sphinx `conf.py`
 * Build and update the docs on the [gh-pages](https://github.com/LLNL/conduit/tree/gh-pages) branch.
   * Include a copy of all docs for the release in a `vX.Y.Z` sub-dir (ex: `v0.2.1` will appear at http://software.llnl.gov/conduit/v0.2.1/)
 
