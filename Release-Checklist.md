@@ -19,9 +19,9 @@ This page lists the steps to publish a new Conduit release.
 
 
 ### Update the Conduit Spack Package
-* Download the release source `conduit-X.Y.Z.tar.gz` from github. 
+* Download the release source `conduit-X.Y.Z-src-with-blt.tar.gz` from github. 
 * Calc the md5 checksum for the release tarball:
- * `md5sum < conduit-X.Y.Z.tar.gz`
+ * `md5sum < conduit-X.Y.Z-src-with-blt.tar.gz`
 * Add the version and checksum as a new entry to the conduit spack [`package.py`](https://github.com/LLNL/spack/blob/develop/var/spack/repos/builtin/packages/conduit/package.py) 
 * Init a pull request to the spack develop branch to merge the conduit `package.py` update
 
