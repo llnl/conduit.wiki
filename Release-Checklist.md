@@ -1,10 +1,9 @@
 This page lists the steps to publish a new Conduit release.
 
 ### Update Docs
-* Create release notes entry for: http://software.llnl.gov/conduit/releases.html
+* Create release notes entry for the [releases](http://llnl-conduit.readthedocs.io/en/latest/releases.html) docs page
 * Make sure to also change the version number in the Sphinx `conf.py`
-* Build and update the docs on the [gh-pages](https://github.com/LLNL/conduit/tree/gh-pages) branch.
-  * Include a copy of all docs for the release in a `vX.Y.Z` sub-dir (ex: `v0.2.1` will appear at http://software.llnl.gov/conduit/v0.2.1/)
+
 
 ### Close the Release Milestone on Github
 * Make sure there are no outstanding issues and explicitly close the [milestone](https://github.com/LLNL/conduit/milestones)
@@ -14,9 +13,9 @@ This page lists the steps to publish a new Conduit release.
 * Add release notes (or shortened variant) to the release
  * Recall Sphinx and Github use different markup, make sure to preview the release notes
 * Tag master as `vX.Y.Z` (ex: `v0.2.1`) 
- * Don't forget the **`v`** prefix - the conduit spack package uses it in the fetch url
-   * (ex: https://github.com/LLNL/conduit/archive/v0.2.1.tar.gz)
 
+## Create Release Tarball with BLT
+* Instructions TODO!
 
 ### Update the Conduit Spack Package
 * Download the release source `conduit-X.Y.Z-src-with-blt.tar.gz` from github. 
