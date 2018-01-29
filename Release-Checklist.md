@@ -13,9 +13,9 @@ This page lists the steps to publish a new Conduit release.
 * Add release notes (or shortened variant) to the release
  * Recall Sphinx and Github use different markup, make sure to preview the release notes
 * Tag master as `vX.Y.Z` (ex: `v0.2.1`) 
-
-## Create Release Tarball with BLT
-* Instructions TODO!
+* Create source release tarball that includes BLT
+ * Instructions TODO! (using: https://github.com/LLNL/conduit/blob/master/scripts/git_archive_all.py)
+* Upload release tarball to github
 
 ### Update the Conduit Spack Package
 * Download the release source `conduit-X.Y.Z-src-with-blt.tar.gz` from github. 
