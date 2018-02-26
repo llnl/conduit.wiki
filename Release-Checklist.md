@@ -16,6 +16,7 @@ This page lists the steps to publish a new Conduit release.
 * Create source release tarball that includes BLT using the git_archive_all script:
   * `python scripts/git_archive_all.py --prefix conduit-v0.3.1  conduit-v0.3.1-src-with-blt.tar.gz`
 * Create a zip file with the source for release from the contents of the tarball
+  * ` zip -r conduit-v0.3.1-src-with-blt.zip conduit-v0.3.1/`
 * Upload release tarball and zip file to github
 
 ### Update the Conduit Spack Package
