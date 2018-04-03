@@ -1,5 +1,6 @@
 This page lists the steps to publish a new Conduit release.
-
+### Update the Conduit Version in the Main CMakeLists.txt file
+* (src/CMakeLists.txt)
 ### Update Docs
 * Create release notes entry for the [releases](http://llnl-conduit.readthedocs.io/en/latest/releases.html) docs page
 * Make sure to also change the version number in the Sphinx `conf.py`
