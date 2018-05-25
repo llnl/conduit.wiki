@@ -1,4 +1,4 @@
-Python to create blueprint json file with a uniform mesh, readable by VisIt's Blueprint plugin.
+Python to create blueprint json file with a uniform mesh, readable by VisIt's Blueprint plugin. (VisIt 3.0)
 ```
 import conduit
 import conduit.blueprint
