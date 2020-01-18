@@ -4,7 +4,7 @@ This page lists the steps to publish a new Conduit release.
 ### Update Docs
 * Create release notes entry for the [releases](http://llnl-conduit.readthedocs.io/en/latest/releases.html) docs page
 * Make sure to also change the version number in the Sphinx `conf.py`
-
+* Update CHANGELOG, remember to update the github release range links at the bottom
 
 ### Close the Release Milestone on Github
 * Make sure there are no outstanding issues and explicitly close the [milestone](https://github.com/LLNL/conduit/milestones)
