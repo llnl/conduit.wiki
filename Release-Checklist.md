@@ -13,7 +13,7 @@ This page lists the steps to publish a new Conduit release.
 * Start a release on github, name the release `X.Y.Z` (ex: `0.2.1`)
 * Add release notes (or shortened variant) to the release
   * Recall Sphinx and Github use different markup, make sure to preview the release notes
-* Tag master as `vX.Y.Z` (ex: `v0.2.1`) 
+* Tag develop as `vX.Y.Z` (ex: `v0.2.1`) 
 * Create source release tarball that includes BLT using the git_archive_all script:
   * `python scripts/git_archive_all.py --prefix conduit-v0.3.1  conduit-v0.3.1-src-with-blt.tar.gz`
 * Create a zip file with the source for release from the contents of the tarball
