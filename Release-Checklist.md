@@ -16,14 +16,12 @@ This page lists the steps to publish a new Conduit release.
 * Tag develop as `vX.Y.Z` (ex: `v0.2.1`) 
 * Create source release tarball that includes BLT using the git_archive_all script:
   * `python scripts/git_archive_all.py --prefix conduit-v0.3.1  conduit-v0.3.1-src-with-blt.tar.gz`
-* Create a zip file with the source for release from the contents of the tarball
-  * ` zip -r conduit-v0.3.1-src-with-blt.zip conduit-v0.3.1/`
-* Upload release tarball and zip file to github
+* Upload release tarball to github
 
 ### Update the Conduit Spack Package
 * Download the release source `conduit-X.Y.Z-src-with-blt.tar.gz` from github. 
-* Calc the md5 checksum for the release tarball:
-  * `md5 < conduit-X.Y.Z-src-with-blt.tar.gz`
+* Calc the sha256 checksum for the release tarball:
+  * `shasum -a 256 < conduit-X.Y.Z-src-with-blt.tar.gz`
 * Add the version and checksum as a new entry to the conduit spack [`package.py`](https://github.com/LLNL/spack/blob/develop/var/spack/repos/builtin/packages/conduit/package.py) 
 * Init a pull request to the spack develop branch to merge the conduit `package.py` update
 
