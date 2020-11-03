@@ -2,9 +2,10 @@ This page lists the steps to publish a new Conduit release.
 ### Update the Conduit Version in the Main CMakeLists.txt file
 * (src/CMakeLists.txt)
 ### Update Docs
-* Create release notes entry for the [releases](http://llnl-conduit.readthedocs.io/en/latest/releases.html) docs page
-* Make sure to also change the version number in the Sphinx `conf.py`
 * Update CHANGELOG, remember to update the github release range links at the bottom
+* Make sure to also change the version number in the Sphinx `conf.py`
+* Use the helper script to convert changelog release into github release notes, sphinx, and the llnl news entry.
+* Create release notes entry for the [releases](http://llnl-conduit.readthedocs.io/en/latest/releases.html) docs page
 
 ### Close the Release Milestone on Github
 * Make sure there are no outstanding issues and explicitly close the [milestone](https://github.com/LLNL/conduit/milestones)
@@ -26,6 +27,7 @@ This page lists the steps to publish a new Conduit release.
 * Init a pull request to the spack develop branch to merge the conduit `package.py` update
 
 ### Create a News Item for software.llnl.gov
+* use a fork of LLNL/llnl.github.io to create a news item
 * Create a new post for https://github.com/LLNL/llnl.github.io/tree/master/_posts
  * Again, Sphinx and Github use different markup, see other posts for examples of the proper style
 * Init a pull request to llnl.github.io master to merge and publish the post
