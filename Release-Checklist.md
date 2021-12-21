@@ -41,6 +41,6 @@ This page lists the steps to publish a new Conduit release.
 * Init a pull request to llnl.github.io master to merge and publish the post
 
 
-## Post Release
+### Post Release
 * Change `.uberenv_config.json` back to develop branch
 
