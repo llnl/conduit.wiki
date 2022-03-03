@@ -46,11 +46,11 @@ def bov_to_blueprint(fname):
                 # note, this assumes that DATA SIZE
                 # is presented before we parse this info
                 vals = [ float(v) for v in val.split()]
-                res["coordsets/coords/spacing/x"] = vals[0]/ float(res["coordsets/coords/dims/i"]-1)
+                res["coordsets/coords/spacing/dx"] = vals[0]/ float(res["coordsets/coords/dims/i"]-1)
                 if len(vals) > 1:
-                    res["coordsets/coords/spacing/y"]= vals[1]/ float(res["coordsets/coords/dims/j"]-1)
+                    res["coordsets/coords/spacing/dy"]= vals[1]/ float(res["coordsets/coords/dims/j"]-1)
                 if len(vals) > 2:
-                    res["coordsets/coords/spacing/z"]= vals[2]/ float(res["coordsets/coords/dims/k"]-1)
+                    res["coordsets/coords/spacing/dz"]= vals[2]/ float(res["coordsets/coords/dims/k"]-1)
             elif key == "DATA_FILE":
                 dinfo["file"] = val.strip()
             elif key == "DATA FORMAT":
