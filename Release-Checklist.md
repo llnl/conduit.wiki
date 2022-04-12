@@ -7,6 +7,9 @@ This page lists the steps to publish a new Conduit release.
 ### Update the Conduit Version in the Main CMakeLists.txt file
 * (src/CMakeLists.txt)
 
+### Update the Conduit Version in pip setup script file
+* (setup.py)
+
 ### Update Docs
 * Update CHANGELOG, remember to update the github release range links at the bottom
 * Make sure to also change the version number in the Sphinx `conf.py`
