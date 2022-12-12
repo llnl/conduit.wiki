@@ -1,3 +1,131 @@
+parse binary stl file and convert to blueprint
+
+```
+import conduit
+
+
+def parse_binary(data):
+    res = conduit.Node()
+    # todo: optional header parse
+    # read # of triangles
+    tmp = conduit.Node()
+    stmp = conduit.Schema()
+    stmp.set(conduit.DataType.uint32(1,80))
+    tmp.set_external(stmp,data)
+    ntris = tmp.value()
+    # setup mesh bp
+    # coords
+    res["coordsets/coords/type"] = "explicit"
+    res["coordsets/coords/values/x"].set(conduit.DataType.float64(ntris * 3))
+    res["coordsets/coords/values/y"].set(conduit.DataType.float64(ntris * 3))
+    res["coordsets/coords/values/z"].set(conduit.DataType.float64(ntris * 3))
+    x_vals = res["coordsets/coords/values/x"]
+    y_vals = res["coordsets/coords/values/y"]
+    z_vals = res["coordsets/coords/values/z"]
+    # topo
+    res["topologies/topo/type"] = "unstructured"
+    res["topologies/topo/coordset"] = "coords"
+    res["topologies/topo/elements/shape"] = "tri"
+    res["topologies/topo/elements/connectivity"].set(conduit.DataType.uint32(ntris * 3))
+    conn_vals = res["topologies/topo/elements/connectivity"]
+
+    # also expose coordset as point mesh
+    res["topologies/topo_pts/type"] = "points"
+    res["topologies/topo_pts/coordset"] = "coords"
+
+    # fields
+    # normals (vec)
+    res["fields/normal/association"] = "element"
+    res["fields/normal/topology"] = "topo"
+    res["fields/normal/values/x"].set(conduit.DataType.float64(ntris))
+    res["fields/normal/values/y"].set(conduit.DataType.float64(ntris))
+    res["fields/normal/values/z"].set(conduit.DataType.float64(ntris))
+    nx_vals = res["fields/normal/values/x"]
+    ny_vals = res["fields/normal/values/y"]
+    nz_vals = res["fields/normal/values/z"]
+
+    # attrib (store as 32-bit int)
+    res["fields/attrib/association"] = "element"
+    res["fields/attrib/topology"]    = "topo"
+    res["fields/attrib/values"].set(conduit.DataType.int64(ntris))
+    attr_vals = res["fields/attrib/values"]
+
+    #
+    # start reading tris
+    #
+    byte_offset = 84
+    print("number of triangles {0}".format(ntris))
+    for i in range(ntris):
+        # per tri schema
+        stmp = conduit.Schema()
+        stmp["normal"].set(conduit.DataType.float32(3,byte_offset))
+        stmp["v1"].set(conduit.DataType.float32(3,byte_offset + 12))
+        stmp["v2"].set(conduit.DataType.float32(3,byte_offset + 24))
+        stmp["v3"].set(conduit.DataType.float32(3,byte_offset + 36))
+        stmp["attr"].set(conduit.DataType.uint16(1,byte_offset + 48))
+        tmp.set_external(stmp,data)
+        byte_offset += stmp.total_bytes_compact()
+
+        # add verts to coordset
+        tri_offset = i*3
+        x_vals[tri_offset] = tmp["v1"][0]
+        y_vals[tri_offset] = tmp["v1"][1]
+        z_vals[tri_offset] = tmp["v1"][2]
+
+        x_vals[tri_offset+1] = tmp["v2"][0]
+        y_vals[tri_offset+1] = tmp["v2"][1]
+        z_vals[tri_offset+1] = tmp["v2"][2]
+
+        x_vals[tri_offset+2] = tmp["v3"][0]
+        y_vals[tri_offset+2] = tmp["v3"][1]
+        z_vals[tri_offset+2] = tmp["v3"][2]
+
+        # add entry to topo
+        conn_vals[tri_offset + 2 ] = tri_offset 
+        conn_vals[tri_offset + 1 ] = tri_offset + 1
+        conn_vals[tri_offset + 0 ] = tri_offset + 2
+
+        # add atts to atts field
+        attr_vals[i] = tmp["attr"]
+        # add normal to normals field
+        nx_vals[i] = tmp["normal"][0]
+        ny_vals[i] = tmp["normal"][1]
+        nz_vals[i] = tmp["normal"][2]
+    print("done parsing")
+    return res
+
+def check_stl_style(data):
+    n = conduit.Node()
+    s = conduit.Schema()
+    s.set(conduit.DataType.char8_str(80))
+    n.set(s,data)
+    sval = n.value()
+    res = conduit.Node()
+    if sval.count("shape") > 0:
+        return "ascii"
+    else:
+        return "binary"
+
+def parse_stl(fname,ofname):
+    print(fname)
+    with open(fname,"rb")as f:
+        data = f.read()
+        print("done reading")
+        print(len(data))
+        # read the first 80 bytes, first as string to 
+        # test if we have ascii or binary stl file
+        ftype = check_stl_style(data)
+        if ftype == "ascii":
+            print("ascii, not supported yet")
+            return
+            #res = parse_ascii(fname)
+        else:
+            print("binary")
+            res= parse_binary(data)
+        if not res.dtype().is_empty():
+            conduit.relay.io.blueprint.save_mesh(res, ofname,"hdf5")
+```
+
 helper to convert a bov (bof) file to a mesh bp uniform mesh
 ```
 import conduit
