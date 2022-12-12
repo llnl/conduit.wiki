@@ -1,6 +1,6 @@
 parse binary stl file and convert to blueprint
 
-```
+```python
 import conduit
 
 
@@ -127,7 +127,7 @@ def parse_stl(fname,ofname):
 ```
 
 helper to convert a bov (bof) file to a mesh bp uniform mesh
-```
+```python
 import conduit
 import conduit.blueprint
 import conduit.relay
@@ -210,7 +210,7 @@ def bov_to_blueprint(fname):
 
 
 Python to create blueprint json file with a uniform mesh, readable by VisIt's Blueprint plugin. (VisIt 3.0)
-```
+```python
 import conduit
 import conduit.blueprint
 import numpy as np
