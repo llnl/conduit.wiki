@@ -14,7 +14,7 @@ This page lists the steps to publish a new Conduit release.
   * `cd scripts && python3 gen_relnotes_variants_from_changelog.py 0.9.0`
 * Use the helper script to convert changelog release into github release notes, sphinx, and the llnl news entry.
   * Also add release data to the sphinx release notes
-  * TODO: Update script to include release dates
+  * TODO: Update script to include release date in output
 * Create release notes entry for the [releases](http://llnl-conduit.readthedocs.io/en/latest/releases.html) docs page
 
 ### Close the Release Milestone on Github
