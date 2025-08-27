@@ -1,3 +1,8 @@
+h5dump to view contents, and check deflate filter:
+```
+h5dump -p -H
+```
+
 parse binary stl file and convert to blueprint
 
 ```python
