@@ -6,7 +6,7 @@ This page lists the steps to publish a new Conduit release.
 
 ### Update the Conduit Version in pip setup script file
 * (setup.py)
-* (src/libs/conduit/python/setup.py)
+* (src/libs/conduit/python/pyproject.toml)
 
 ### Update Docs
 * Update CHANGELOG, remember to update the github release range links at the bottom
