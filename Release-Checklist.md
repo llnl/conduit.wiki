@@ -4,7 +4,7 @@ This page lists the steps to publish a new Conduit release.
 ### Update the Conduit Version in the Main CMakeLists.txt file
 * (src/CMakeLists.txt)
 
-### Update the Conduit Version in pip setup script file
+### Update the Conduit Version in pip setup script file and main module pyproject.toml
 * (setup.py)
 * (src/libs/conduit/python/pyproject.toml)
 
