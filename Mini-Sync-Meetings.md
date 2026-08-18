@@ -1,4 +1,5 @@
 Meetings:
+* [[Telecon:-2026-08-18]]
 * [[Telecon:-2026-08-04]]
 * [[Telecon:-2026-05-12]]
 * [[Telecon:-2026-04-28]]
